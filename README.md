@@ -1,33 +1,35 @@
-# Raha
+# رها (Raha) 🌙💜
 
-Raha is a Persian, RTL-first mental wellness app built with Django, Bootstrap RTL, and Tailwind CSS 4.
+**رها** یک وب‌اپلیکیشن فارسی‌زبان در حوزه **سلامت روان و آرامش روزانه** است که با **Django** ساخته شده. این اپلیکیشن با طراحی آرامش‌بخش (تم شیشه‌ای و سه‌بعدی در طیف بنفش، صورتی و آبی ملایم) به کاربران کمک می‌کند تمرین‌های تنفس هدایت‌شده انجام دهند، حال روزانه‌شان را ثبت کنند، به فایل‌های صوتی آرامش‌بخش گوش دهند و در لحظات استرس یا پنیک به راهنمای سریع دسترسی داشته باشند.
 
-## Local development
+---
 
-Requirements: Python 3.12+ and Node.js 20+.
+## ✨ امکانات کلیدی
 
-```sh
+- **تمرین تنفس تعاملی (Breathing Orb):** گوی تنفس سه‌بعدی هماهنگ با ریتم دم، نگه داشتن و بازدم، تایمر شمارش معکوس فارسی، نوار پیشرفت جلسه و کنترل‌های شروع / توقف / پایان.
+- **ثبت و پیگیری حال (Mood Tracking):** ثبت، ویرایش و مشاهده تاریخچه احساسات روزانه.
+- **حمایت در لحظه پنیک (Panic Support):** راهنمای گام‌به‌گام و **دکمه شناور دسترسی سریع** در تمامی صفحات برای زمان‌های استرس.
+- **محتوای صوتی (Audio):** دسته‌بندی و پخش فایل‌های صوتی آرامش‌بخش با ثبت خودکار جلسات برای کاربران واردشده.
+- **آموزش و بازی‌ها (Education & Games):** مقالات آگاهی‌بخشی و بازی‌های کوتاه برای تمرکز و آرامش.
+- **گزارش‌ها و پروفایل کاربری (Reports & Profile):** داشبورد خلاصه فعالیت‌ها، صفحه پروفایل (`/accounts/profile/`) و تنظیمات اعلان‌ها.
+- **احراز هویت کامل:** ثبت‌نام با تأیید ایمیل (OTP)، ورود، خروج و بازیابی رمز عبور با پیام‌ها و لیبل‌های کاملاً فارسی.
+- **تجربه کاربری واکنش‌گرا و RTL:** فونت **Vazirmatn**، نوار ناوبری پایینی (Bottom Navigation) در موبایل، پیام‌های شیشه‌ای (Toast) و پشتیبانی از `prefers-reduced-motion`.
+
+---
+
+## 🛠 تکنولوژی‌ها
+
+- **بک‌اند:** Python, Django
+- **فرانت‌اند:** Django Templates, Tailwind CSS 4, Bootstrap RTL, Custom CSS & Vanilla JS
+- **دیتابیس:** SQLite (محیط توسعه)
+
+---
+
+## 🚀 راه‌اندازی و اجرا روی سیستم لوکال
+
+### ۱. کلون کردن مخزن و فعال‌سازی محیط مجازی
+```bash
+git clone [https://github.com/Atrasoufi/Raha.git](https://github.com/Atrasoufi/Raha.git)
+cd Raha
 python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-npm install
-cp .env.example .env
-```
-
-Set a unique, local-only `DJANGO_SECRET_KEY` in `.env` (a secret is already generated in your local `.env` file if you used the provided setup). The example config uses SQLite and Django's console email backend, so OTP messages appear in the runserver terminal.
-
-```sh
-npm run build:css
-python3 manage.py migrate
-python3 manage.py runserver
-```
-
-Open <http://127.0.0.1:8000/>. Rebuild styles after changing Tailwind utility classes with `npm run build:css`; use `npm run watch:css` during frontend development.
-
-## Checks
-
-```sh
-python3 manage.py check
-python3 manage.py makemigrations --check
-python3 manage.py test
-```
+source .venv/bin/activate  # در ویندوز: .venv\Scripts\activate
