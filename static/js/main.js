@@ -1,5 +1,57 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+    const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    // Pointer effects are CSS-variable driven and batched to one paint per frame.
+    if (!motionReduced && hoverCapable) {
+        const tiltCards = document.querySelectorAll(
+            ".feature-card, .raha-card, .profile-link, .auth-card, .mood-card"
+        );
+        tiltCards.forEach((card) => {
+            card.classList.add("raha-tilt-card");
+            let frame = 0;
+            card.addEventListener("pointermove", (event) => {
+                const bounds = card.getBoundingClientRect();
+                const x = (event.clientX - bounds.left) / bounds.width;
+                const y = (event.clientY - bounds.top) / bounds.height;
+                cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(() => {
+                    card.style.setProperty("--tilt-x", `${((.5 - y) * 7).toFixed(2)}deg`);
+                    card.style.setProperty("--tilt-y", `${((x - .5) * 8).toFixed(2)}deg`);
+                    card.style.setProperty("--spot-x", `${(x * 100).toFixed(1)}%`);
+                    card.style.setProperty("--spot-y", `${(y * 100).toFixed(1)}%`);
+                });
+            }, { passive: true });
+            card.addEventListener("pointerleave", () => {
+                card.style.setProperty("--tilt-x", "0deg");
+                card.style.setProperty("--tilt-y", "0deg");
+                card.style.setProperty("--spot-x", "50%");
+                card.style.setProperty("--spot-y", "50%");
+            }, { passive: true });
+        });
+
+        const ambient = document.querySelector(".ambient-scene");
+        if (ambient) {
+            let ambientFrame = 0;
+            let pointerX = 0;
+            let pointerY = 0;
+            window.addEventListener("pointermove", (event) => {
+                pointerX = (event.clientX / window.innerWidth - .5) * 14;
+                pointerY = (event.clientY / window.innerHeight - .5) * 14;
+                if (ambientFrame) return;
+                ambientFrame = requestAnimationFrame(() => {
+                    ambient.style.setProperty("--ambient-x", `${pointerX.toFixed(1)}px`);
+                    ambient.style.setProperty("--ambient-y", `${pointerY.toFixed(1)}px`);
+                    ambientFrame = 0;
+                });
+            }, { passive: true });
+            window.addEventListener("scroll", () => {
+                ambient.style.setProperty("--ambient-scroll", `${Math.min(window.scrollY * .025, 36).toFixed(1)}px`);
+            }, { passive: true });
+        }
+    }
+
     const revealItems = document.querySelectorAll(
         ".feature-card, .step-card, .mission-card, .why-card, .about-feature-card"
     );
