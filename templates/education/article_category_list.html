@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="container py-5"><h1>دسته‌بندی مطالب</h1>{% for category in categories %}<a class="card p-3 mb-2 d-block" href="{% url 'category_articles' category.pk %}">{{ category.name }}</a>{% empty %}<p>دسته‌ای موجود نیست.</p>{% endfor %}</section>{% endblock %}

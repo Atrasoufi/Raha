@@ -16,7 +16,7 @@ class PanicGuide(models.Model):
     )
 
     def __str__(self):
-        return self.context[:50]
+        return self.content[:50]
 
 
 class PanicGuideCategories(models.Model):

@@ -121,24 +121,16 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_ROOT = BASE_DIR / "media"
 
 
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
-MAILERS = {
-    'default': {
-        'BACKEND': "django.core.mail.backends.smtp.EmailBackend",
-        "OPTIONS": {
-                    "host": "smtp.gmail.com",
-                    "port": 587,
-                    "username": env("EMAIL_HOST_USER"),
-                    "password": env("EMAIL_HOST_PASSWORD"),
-                    "use_tls": True,
-                    "use_ssl": False,
-                    "timeout": 10,
-                },
-
-    },
-}
+EMAIL_BACKEND = env(
+    "DJANGO_EMAIL_BACKEND",
+    default="django.core.mail.backends.smtp.EmailBackend",
+)
+EMAIL_HOST = env("EMAIL_HOST", default="smtp.gmail.com")
+EMAIL_PORT = env.int("EMAIL_PORT", default=587)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER or "noreply@raha.local")
 
 # Default primary key
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

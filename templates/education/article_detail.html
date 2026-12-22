@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<article class="container py-5"><div class="card p-4"><small>{{ article.article_category.name }}</small><h1>{{ article.title }}</h1><p>{{ article.overview }}</p><div>{{ article.content|linebreaks }}</div><a href="{% url 'article_list' %}">بازگشت به مطالب</a></div></article>{% endblock %}

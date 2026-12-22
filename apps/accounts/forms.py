@@ -14,6 +14,21 @@ class UserRegisterForm(UserCreationForm):
         model = User
         fields = ("email", "username")
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["email"].label = "ایمیل"
+        self.fields["email"].help_text = "از ایمیلی استفاده کن که به آن دسترسی داری."
+        self.fields["email"].widget.attrs.update({"class": "form-control", "placeholder": "name@example.com", "dir": "ltr"})
+        self.fields["username"].label = "نام نمایشی (اختیاری)"
+        self.fields["username"].help_text = "می‌توانی این بخش را خالی بگذاری."
+        self.fields["username"].widget.attrs.update({"class": "form-control", "placeholder": "نامی که دوست داری"})
+        self.fields["password1"].label = "رمز عبور"
+        self.fields["password1"].help_text = "حداقل ۸ نویسه انتخاب کن؛ از رمزهای رایج یا فقط عددی استفاده نکن."
+        self.fields["password2"].label = "تکرار رمز عبور"
+        self.fields["password2"].help_text = "برای اطمینان، همان رمز را دوباره وارد کن."
+        for name in ("password1", "password2"):
+            self.fields[name].widget.attrs.update({"class": "form-control", "autocomplete": "new-password"})
+
     def clean_username(self):
         username = self.cleaned_data.get("username")
         return username or None
@@ -32,11 +47,16 @@ class UserLoginForm(AuthenticationForm):
         ),
     )
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["password"].label = "رمز عبور"
+        self.fields["password"].widget.attrs.update({"class": "form-control", "placeholder": "رمز عبورت را وارد کن", "autocomplete": "current-password"})
+
 
 class OTPVerifyForm(forms.Form):
 
     otp = forms.CharField(
-        label="otp",
+        label="کد تأیید",
         max_length=6,
         min_length=6,
         widget=forms.TextInput(
@@ -60,4 +80,7 @@ class OTPVerifyForm(forms.Form):
 
 
 class UserResetPassword(PasswordResetForm):
-    pass
+    email = forms.EmailField(
+        label="ایمیل",
+        widget=forms.EmailInput(attrs={"class": "form-control", "placeholder": "name@example.com", "dir": "ltr", "autocomplete": "email"}),
+    )

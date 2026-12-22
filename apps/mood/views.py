@@ -55,6 +55,8 @@ class MoodUpdateView(LoginRequiredMixin, FormView):
     success_url = reverse_lazy("mood_list")
 
     def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
         self.mood = get_object_or_404(
             Mood,
             pk=kwargs["pk"],

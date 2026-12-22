@@ -22,7 +22,7 @@ class BreathingSessionAdmin(admin.ModelAdmin):
         "id",
         "user",
         "breathing_exercise",
-        "duration",
+        "planned_duration",
         "started_at",
         "ended_at",
         "status",

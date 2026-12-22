@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<article class="container py-5"><div class="card p-4"><h1>{{ game.name }}</h1><p>{{ game.description }}</p><form method="post" action="{% url 'game_session_start' game.slug %}">{% csrf_token %}<button class="btn btn-primary">شروع بازی</button></form></div></article>{% endblock %}

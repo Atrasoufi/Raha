@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="container py-5"><h1>{{ category.name }}</h1>{% for guide in panic_guides %}<a class="card p-4 d-block mb-3" href="{% url 'panic_guide_detail' guide.pk %}">{{ guide.content|truncatewords:25 }}</a>{% empty %}<p>راهنمایی در این دسته نیست.</p>{% endfor %}</section>{% endblock %}

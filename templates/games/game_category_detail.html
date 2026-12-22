@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="container py-5"><h1>{{ category.name }}</h1><p>{{ category.description }}</p>{% for game in games %}<a class="card p-3 d-block mb-2" href="{% url 'game_detail' game.slug %}">{{ game.name }}</a>{% empty %}<p>بازی‌ای در این دسته نیست.</p>{% endfor %}</section>{% endblock %}

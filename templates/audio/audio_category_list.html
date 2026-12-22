@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="container py-5"><h1>دسته‌های صوتی</h1>{% for category in audio_category %}<a class="card p-3 d-block mb-2" href="{% url 'audio-content' %}?category={{ category.name|urlencode }}">{{ category.name }}</a>{% empty %}<p>دسته‌ای موجود نیست.</p>{% endfor %}</section>{% endblock %}

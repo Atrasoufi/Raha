@@ -6,25 +6,29 @@ from .models import Mood, MoodFactor, DailyActivity
 
 class MoodForm(forms.Form):
 
-    score = forms.IntegerField(min_value=1, max_value=5)
-    stress_level = forms.IntegerField(min_value=1, max_value=5)
-    sleep_quality = forms.IntegerField(min_value=1, max_value=5)
+    score = forms.IntegerField(label="حال کلی (۱ تا ۵)", min_value=1, max_value=5)
+    stress_level = forms.IntegerField(label="میزان استرس (۱ تا ۵)", min_value=1, max_value=5)
+    sleep_quality = forms.IntegerField(label="کیفیت خواب (۱ تا ۵)", min_value=1, max_value=5)
 
     description = forms.CharField(
+        label="یادداشت برای خودت",
         required=False,
         widget=forms.Textarea,
     )
 
     date = forms.DateField(
+        label="تاریخ",
         widget=forms.DateInput(attrs={"type": "date"}),
     )
 
     factors = forms.ModelMultipleChoiceField(
+        label="چه چیزهایی روی حالت اثر گذاشت؟",
         queryset=MoodFactor.objects.filter(is_active=True),
         required=False,
     )
 
     activities = forms.ModelMultipleChoiceField(
+        label="فعالیت‌های امروز",
         queryset=DailyActivity.objects.filter(is_active=True),
         required=False,
     )

@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="container py-5"><h1>عامل‌های اثرگذار</h1>{% for item in mood_factors %}<span class="badge rounded-pill text-bg-secondary m-1">{{ item.name }}</span>{% empty %}<p>هنوز موردی ثبت نشده است.</p>{% endfor %}</section>{% endblock %}

@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404
-from django.views.generic import ListView, View
+from django.views.generic import ListView, DetailView, View
 from .models import AudioContent, AudioCategory, AudioSession
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import HttpResponseBadRequest,HttpResponse
@@ -7,24 +7,32 @@ from django.utils import timezone
 
 class AudioCategoryView(ListView):
     model = AudioCategory
+    template_name = "audio/audio_category_list.html"
     context_object_name = "audio_category"
     paginate_by = 10
-    queryset = AudioCategory.objects.filter(is_active=True)
+    queryset = AudioCategory.objects.filter(is_active=True).order_by("name")
 
 
 class AudioContentView(ListView):
     model = AudioContent
+    template_name = "audio/audio_list.html"
     context_object_name = "audio_content"
     paginate_by = 10
 
     def get_queryset(self):
-        queryset = super().get_queryset().select_related("audio_category")
+        queryset = super().get_queryset().select_related("audio_category").order_by("pk")
         category = self.request.GET.get("category")
 
         if category:
             queryset = queryset.filter(audio_category__name=category)
 
         return queryset
+
+
+class AudioDetailView(DetailView):
+    model = AudioContent
+    template_name = "audio/audio_detail.html"
+    context_object_name = "audio"
 
 
 class AudioSessionView(LoginRequiredMixin, View):

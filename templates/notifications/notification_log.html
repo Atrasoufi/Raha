@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="container py-5"><h1>تاریخچه یادآورها</h1>{% for log in notification_logs %}<article class="card p-3 mb-2">{{ log.get_notification_type_display }} · {{ log.get_status_display }} · {{ log.scheduled_for }}</article>{% empty %}<p>تاریخچه‌ای موجود نیست.</p>{% endfor %}</section>{% endblock %}

@@ -8,7 +8,11 @@
 
     <meta name="description" content="رها؛ همراه تو در مسیر شناخت احساسات و مراقبت از سلامت روان.">
 
-    <meta name="theme-color" content="#EEF3F8">
+    <meta name="theme-color" content="#111126">
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <title>{% block title %}رها | همراه تو برای آرامش بیشتر{% endblock %}</title>
 
@@ -20,13 +24,10 @@
         crossorigin="anonymous"
     >
 
-    <!-- Custom Fonts -->
-    <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
-
-    <!-- Raha Styles -->
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
-    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <!-- Tailwind utilities only (no preflight); Bootstrap RTL remains the component baseline. -->
     <link rel="stylesheet" href="{% static 'css/dist/tailwind.css' %}">
+    <link rel="stylesheet" href="{% static 'css/fonts/fonts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
 
     {% block extra_css %}{% endblock %}
 </head>

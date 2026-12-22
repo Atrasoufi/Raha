@@ -84,8 +84,8 @@ class BreathingSession(models.Model):
 
         constraints = [
             models.CheckConstraint(
-                condition=Q(duration__gt=0),
-                name="breath_session_duration_gt_0",
+                condition=Q(planned_duration__gt=0),
+                name="breath_session_planned_duration_gt_0",
             ),
             models.CheckConstraint(
                 condition=(

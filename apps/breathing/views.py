@@ -14,6 +14,9 @@ class BreathingExerciseView(ListView):
     context_object_name = "breathing_exercises"
     paginate_by = 10
 
+    def get_queryset(self):
+        return BreathingExercise.objects.order_by("name")
+
 
 class BreathingExerciseDetailView(DetailView):
     model = BreathingExercise

@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="container py-5" style="max-width:720px"><div class="card p-4"><h1>{% if form.instance.pk %}ویرایش یادداشت{% else %}ثبت حال امروز{% endif %}</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">ذخیره یادداشت</button></form></div></section>{% endblock %}

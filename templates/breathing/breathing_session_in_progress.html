@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="container py-5"><div class="card p-4"><h1>یک تمرین در حال انجام داری</h1><p>{{ session.breathing_exercise.name }}</p><a class="btn btn-primary" href="{% url 'breathing_session_list' %}">مشاهده تمرین‌ها</a></div></section>{% endblock %}

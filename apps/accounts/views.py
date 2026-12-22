@@ -1,6 +1,11 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import redirect, get_object_or_404
 from django.views.generic import CreateView, FormView
-from .forms import UserRegisterForm, UserLoginForm, PasswordResetForm, OTPVerifyForm
+from .forms import (
+    UserRegisterForm,
+    UserLoginForm,
+    UserResetPassword as UserResetPasswordForm,
+    OTPVerifyForm,
+)
 from django.contrib.auth.views import LoginView, LogoutView, PasswordResetView
 from django.urls import reverse_lazy
 from .services import send_otp_email
@@ -34,7 +39,7 @@ class UserRegisterView(CreateView):
 class OTPVerifyView(FormView):
     form_class = OTPVerifyForm
     template_name = "accounts/verifyotp.html"
-    success_url = reverse_lazy("home")
+    success_url = reverse_lazy("landing")
 
     def form_valid(self, form):
 
@@ -100,7 +105,7 @@ class OTPVerifyView(FormView):
 
 
 class UserLoginView(LoginView):
-    template_name = "accounts/user_loing.html"
+    template_name = "accounts/user_login.html"
     form_class = UserLoginForm
 
 
@@ -109,7 +114,7 @@ class UserLogoutView(LogoutView):
 
 
 class UserResetPassword(PasswordResetView):
-    form_class = PasswordResetForm
+    form_class = UserResetPasswordForm
     template_name = "accounts/password_reset.html"
     success_url = reverse_lazy("password_reset_done")
     email_template_name = "accounts/emails/password_reset_email.html"

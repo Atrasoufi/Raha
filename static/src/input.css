@@ -1,4 +1,8 @@
-@import "tailwindcss";
+/* Use Tailwind utilities without its global preflight/reset. Bootstrap RTL owns
+   the component baseline; removing preflight prevents its controls and grid
+   from being reset underneath our utility classes. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
 /* =========================================
    Source Detection
@@ -15,17 +19,17 @@
 
     /* Colors */
 
-    --color-raha-primary: #39788D;
-    --color-raha-primary-dark: #28596B;
-    --color-raha-primary-light: #E1EDF3;
+    --color-raha-primary: #a78bfa;
+    --color-raha-primary-dark: #d8ccff;
+    --color-raha-primary-light: rgba(167, 139, 250, .14);
 
-    --color-raha-background: #EEF3F8;
-    --color-raha-surface: #FFFFFF;
+    --color-raha-background: #0d0d20;
+    --color-raha-surface: rgba(28, 27, 56, .76);
 
-    --color-raha-text: #263746;
-    --color-raha-text-muted: #81909D;
+    --color-raha-text: #f8f7ff;
+    --color-raha-text-muted: #c2bfd8;
 
-    --color-raha-border: #DFE7ED;
+    --color-raha-border: rgba(196, 181, 253, .18);
 
 
     /* Typography */
@@ -43,8 +47,8 @@
 
     /* Shadows */
 
-    --shadow-raha-sm: 0 2px 8px rgba(38, 55, 70, 0.04);
-    --shadow-raha-md: 0 8px 24px rgba(38, 55, 70, 0.06);
+    --shadow-raha-sm: 0 8px 24px rgba(90, 70, 170, .12);
+    --shadow-raha-md: 0 22px 60px rgba(5, 5, 22, .32), 0 0 35px rgba(139, 92, 246, .10);
 }
 
 /* =========================================

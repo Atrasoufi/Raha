@@ -1,5 +1,23 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+    const revealItems = document.querySelectorAll(
+        ".feature-card, .step-card, .mission-card, .why-card, .about-feature-card"
+    );
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item) => {
+            item.classList.add("js-reveal");
+            revealObserver.observe(item);
+        });
+    }
+
     const menuButton = document.getElementById("mobileMenuButton");
     const menuCloseButton = document.getElementById("mobileMenuClose");
     const mobileMenu = document.getElementById("mobileMenu");

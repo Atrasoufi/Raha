@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="container py-5"><h1>فعالیت‌های روزانه</h1>{% for activity in daily_activities %}<span class="badge rounded-pill text-bg-secondary m-1">{{ activity.name }}</span>{% empty %}<p>هنوز موردی ثبت نشده است.</p>{% endfor %}</section>{% endblock %}

@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="container py-5"><article class="card p-4"><h1>حال روز {{ mood.date }}</h1><p>حال {{ mood.score }}/5 · استرس {{ mood.stress_level }}/5 · خواب {{ mood.sleep_quality }}/5</p><p>{{ mood.description }}</p><a class="btn btn-primary" href="{% url 'mood_update' mood.pk %}">ویرایش</a></article></section>{% endblock %}

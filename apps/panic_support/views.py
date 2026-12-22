@@ -15,6 +15,7 @@ class PanicGuideListView(ListView):
         return (
             PanicGuide.objects.filter(is_active=True)
             .prefetch_related("categories")
+            .order_by("pk")
         )
 
 
@@ -27,6 +28,7 @@ class PanicGuideDetailView(DetailView):
         return (
             PanicGuide.objects.filter(is_active=True)
             .prefetch_related("categories")
+            .order_by("pk")
         )
 
 
@@ -57,6 +59,7 @@ class PanicCategoryGuideListView(ListView):
                 categories=self.category,
             )
             .prefetch_related("categories")
+            .order_by("pk")
         )
 
     def get_context_data(self, **kwargs):
