@@ -1,5 +1,6 @@
 from django.shortcuts import redirect, get_object_or_404
-from django.views.generic import CreateView, FormView
+from django.views.generic import CreateView, FormView, TemplateView
+from django.contrib.auth.mixins import LoginRequiredMixin
 from .forms import (
     UserRegisterForm,
     UserLoginForm,
@@ -16,6 +17,19 @@ from django.contrib.auth import get_user_model
 from django.db import transaction
 
 User = get_user_model()
+
+
+class UserProfileView(LoginRequiredMixin, TemplateView):
+    template_name = "accounts/profile.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["display_name"] = (
+            self.request.user.get_full_name()
+            or self.request.user.username
+            or self.request.user.email
+        )
+        return context
 
 
 class UserRegisterView(CreateView):

@@ -17,8 +17,8 @@ class GameCategory(models.Model):
 class Game(models.Model):
 
     class GameType(models.TextChoices):
-        INTERNAL = "internal", "Internal"
-        EXTERNAL = "external", "External"
+        INTERNAL = "internal", "داخلی"
+        EXTERNAL = "external", "بیرونی"
 
     name = models.CharField(max_length=255)
     slug = models.SlugField(unique=True)
@@ -87,10 +87,10 @@ class GameCategoryRelation(models.Model):
 class GameSession(models.Model):
 
     class Status(models.TextChoices):
-        IN_PROGRESS = "in_progress", "In Progress"
-        COMPLETED = "completed", "Completed"
-        ABANDONED = "abandoned", "Abandoned"
-        INTERRUPTED = "interrupted", "Interrupted"
+        IN_PROGRESS = "in_progress", "در حال انجام"
+        COMPLETED = "completed", "کامل‌شده"
+        ABANDONED = "abandoned", "متوقف‌شده"
+        INTERRUPTED = "interrupted", "ناتمام"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

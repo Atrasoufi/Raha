@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}حساب من | رها{% endblock %}
+{% block content %}
+<section class="container py-5 profile-page">
+    <div class="profile-heading mb-4">
+        <span class="raha-badge">حساب کاربری</span>
+        <h1 class="mt-3">سلام {{ display_name }}</h1>
+        <p>اینجا می‌توانی مسیر مراقبت از خودت را ادامه بدهی.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <article class="raha-card h-100 p-4 p-md-5">
+                <div class="profile-avatar" aria-hidden="true">{{ display_name|first|upper }}</div>
+                <h2 class="h4 mt-4">اطلاعات حساب</h2>
+                <dl class="profile-details">
+                    <dt>نام</dt><dd>{{ display_name }}</dd>
+                    <dt>ایمیل</dt><dd dir="ltr">{{ user.email }}</dd>
+                    <dt>وضعیت حساب</dt><dd>فعال</dd>
+                </dl>
+                <form method="post" action="{% url 'logout' %}" class="mt-4">
+                    {% csrf_token %}<button type="submit" class="raha-button raha-button-quiet">خروج از حساب</button>
+                </form>
+            </article>
+        </div>
+        <div class="col-lg-7">
+            <article class="raha-card h-100 p-4 p-md-5">
+                <h2 class="h4">دسترسی سریع</h2>
+                <p>هر بار، فقط یک قدم کوچک.</p>
+                <div class="profile-links">
+                    <a class="profile-link" href="{% url 'mood_list' %}"><span>☁</span><b>حال و احساسات</b><small>ثبت یا مرور یادداشت‌های روزانه</small></a>
+                    <a class="profile-link" href="{% url 'breathing_exercises' %}"><span>◌</span><b>تمرین تنفس</b><small>یک مکث هدایت‌شده برای آرامش</small></a>
+                    <a class="profile-link" href="{% url 'report_dashboard' %}"><span>✧</span><b>گزارش مسیر</b><small>نگاهی به روند مراقبت از خودت</small></a>
+                    <a class="profile-link" href="{% url 'notification_settings' %}"><span>♡</span><b>یادآورها</b><small>تنظیم یادآوری‌های مهربان</small></a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -18,9 +18,9 @@ class UserNotificationSettings(models.Model):
 
 class NotificationPreference(models.Model):
     class NotificationType(models.TextChoices):
-        MOOD_REMINDER = "mood_reminder", "Mood Reminder"
-        BREATHING_REMINDER = "breathing_reminder", "Breathing Reminder"
-        RELAXATION_REMINDER = "relaxation_reminder", "Relaxation Reminder"
+        MOOD_REMINDER = "mood_reminder", "یادآوری ثبت حال"
+        BREATHING_REMINDER = "breathing_reminder", "یادآوری تمرین تنفس"
+        RELAXATION_REMINDER = "relaxation_reminder", "یادآوری استراحت"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -45,14 +45,14 @@ class NotificationPreference(models.Model):
 
 class NotificationLog(models.Model):
     class NotificationType(models.TextChoices):
-        MOOD_REMINDER = "mood_reminder", "Mood Reminder"
-        BREATHING_REMINDER = "breathing_reminder", "Breathing Reminder"
-        RELAXATION_REMINDER = "relaxation_reminder", "Relaxation Reminder"
+        MOOD_REMINDER = "mood_reminder", "یادآوری ثبت حال"
+        BREATHING_REMINDER = "breathing_reminder", "یادآوری تمرین تنفس"
+        RELAXATION_REMINDER = "relaxation_reminder", "یادآوری استراحت"
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Pending"
-        SENT = "sent", "Sent"
-        FAILED = "failed", "Failed"
+        PENDING = "pending", "در انتظار"
+        SENT = "sent", "ارسال‌شده"
+        FAILED = "failed", "ناموفق"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

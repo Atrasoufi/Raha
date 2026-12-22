@@ -28,6 +28,7 @@
                         برای ادامه مسیر مراقبت از خودت،
                         وارد حساب کاربریت شو.
                     </p>
+                    {% if request.GET.next %}<p class="auth-login-prompt">برای دسترسی به این بخش، لطفاً وارد حسابت شو.</p>{% endif %}
                 </div>
 
                 <form method="post" class="auth-form">

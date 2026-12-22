@@ -18,6 +18,124 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    document.querySelectorAll("audio[data-session-enabled='true']").forEach((audio) => {
+        let lastPositionUpdate = 0;
+        let queuedRequest = Promise.resolve();
+        const sendStatus = (status) => {
+            const payload = new URLSearchParams({
+                pk: audio.dataset.audioId,
+                audio_status: status,
+                audio_position: String(Math.floor(audio.currentTime || 0)),
+            });
+            queuedRequest = queuedRequest.then(() => fetch(audio.dataset.sessionUrl, {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                    "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]")?.value || "",
+                },
+                body: payload,
+            })).catch(() => {});
+        };
+        audio.addEventListener("play", () => sendStatus("playing"));
+        audio.addEventListener("pause", () => {
+            if (!audio.ended) sendStatus("paused");
+        });
+        audio.addEventListener("ended", () => sendStatus("completed"));
+        audio.addEventListener("timeupdate", () => {
+            const position = Math.floor(audio.currentTime || 0);
+            if (position - lastPositionUpdate >= 15) {
+                lastPositionUpdate = position;
+                sendStatus("playing");
+            }
+        });
+    });
+
+    document.querySelectorAll("[data-breathing-practice]").forEach((practice) => {
+        const orb = practice.querySelector(".breathing-orb");
+        const label = practice.querySelector("[data-breath-label]");
+        const remaining = practice.querySelector("[data-breath-remaining]");
+        const progress = practice.querySelector("[data-breath-progress]");
+        const toggleButton = practice.querySelector("[data-breath-toggle]");
+        const duration = Number(practice.dataset.duration) || 120;
+        const faNumber = (value) => new Intl.NumberFormat("fa-IR").format(value);
+        const phases = [
+            { label: "دم بگیر", seconds: Number(practice.dataset.inhale) || 4, shape: "inhale" },
+            { label: "آرام مکث کن", seconds: Number(practice.dataset.hold) || 0, shape: "hold" },
+            { label: "آرام بازدم کن", seconds: Number(practice.dataset.exhale) || 6, shape: "exhale" },
+        ].filter((phase) => phase.seconds > 0);
+        let interval;
+        let isRunning = false;
+        let elapsed = 0;
+        let phaseIndex = 0;
+        let phaseElapsed = 0;
+        const showPhase = () => {
+            const phase = phases[phaseIndex];
+            label.textContent = `${phase.label} · ${faNumber(phase.seconds - phaseElapsed)}`;
+            orb.className = `breathing-orb ${phase.shape}`;
+            orb.style.setProperty("--phase-duration", `${phase.seconds}s`);
+        };
+        const updateProgress = () => {
+            const percent = Math.min(100, Math.round((elapsed / duration) * 100));
+            progress.style.width = `${percent}%`;
+            practice.querySelector("[role=progressbar]").setAttribute("aria-valuenow", String(percent));
+        };
+        remaining.textContent = faNumber(duration);
+        const pause = () => {
+            window.clearInterval(interval);
+            interval = null;
+            isRunning = false;
+            toggleButton.textContent = elapsed ? "ادامه تمرین" : "شروع تمرین";
+        };
+        toggleButton.addEventListener("click", () => {
+            if (isRunning) {
+                pause();
+                return;
+            }
+            if (elapsed >= duration) return;
+            isRunning = true;
+            toggleButton.textContent = "مکث";
+            showPhase();
+            interval = window.setInterval(() => {
+                elapsed += 1;
+                phaseElapsed += 1;
+                remaining.textContent = faNumber(Math.max(0, duration - elapsed));
+                updateProgress();
+                if (phaseElapsed >= phases[phaseIndex].seconds) {
+                    phaseElapsed = 0;
+                    phaseIndex = (phaseIndex + 1) % phases.length;
+                }
+                showPhase();
+                if (elapsed >= duration) {
+                    window.clearInterval(interval);
+                    interval = null;
+                    label.textContent = "زمان تمرینت تمام شد؛ هر زمان خواستی می‌توانی پایان را ثبت کنی.";
+                    isRunning = false;
+                    toggleButton.disabled = true;
+                    toggleButton.textContent = "تمرین کامل شد";
+                }
+            }, 1000);
+        });
+    });
+
+    document.querySelectorAll("form").forEach((form) => {
+        form.addEventListener("submit", () => {
+            if (!form.reportValidity()) return;
+            const button = form.querySelector("button[type=submit], button:not([type])");
+            if (!button || button.disabled) return;
+            button.disabled = true;
+            button.setAttribute("aria-busy", "true");
+            const label = button.dataset.loadingLabel || "در حال انجام…";
+            button.innerHTML = `<span class="loading-spinner" aria-hidden="true"></span><span>${label}</span>`;
+        });
+    });
+
+    document.querySelectorAll(".raha-toast").forEach((toast) => {
+        const dismiss = () => toast.remove();
+        toast.querySelector(".raha-toast-close")?.addEventListener("click", dismiss);
+        window.setTimeout(dismiss, 6000);
+    });
+
     const menuButton = document.getElementById("mobileMenuButton");
     const menuCloseButton = document.getElementById("mobileMenuClose");
     const mobileMenu = document.getElementById("mobileMenu");

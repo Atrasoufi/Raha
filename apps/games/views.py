@@ -53,6 +53,17 @@ class GameDetailView(DetailView):
             .distinct()
         )
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["active_session"] = None
+        if self.request.user.is_authenticated:
+            context["active_session"] = GameSession.objects.filter(
+                user=self.request.user,
+                game=self.object,
+                status=GameSession.Status.IN_PROGRESS,
+            ).first()
+        return context
+
 class GameCategoryListView(ListView):
     model = GameCategory
     template_name = "games/game_category_list.html"

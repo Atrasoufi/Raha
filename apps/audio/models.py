@@ -27,11 +27,11 @@ class AudioContent(models.Model):
 
 class AudioSession(models.Model):
     class Status(models.TextChoices):
-        PLAYING = "playing", "Playing"
-        PAUSED = "paused", "Paused"
-        COMPLETED = "completed", "Completed"
-        STOPPED = "stopped", "Stopped"
-        INTERRUPTED = "interrupted", "Interrupted"
+        PLAYING = "playing", "در حال پخش"
+        PAUSED = "paused", "مکث"
+        COMPLETED = "completed", "کامل‌شده"
+        STOPPED = "stopped", "متوقف‌شده"
+        INTERRUPTED = "ناتمام"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

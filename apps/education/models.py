@@ -12,9 +12,9 @@ class ArticleCategory(models.Model):
 
 class Article(models.Model):
     class Status(models.TextChoices):
-        DRAFT = "draft", "Draft"
-        PUBLISHED = "published", "Published"
-        ARCHIVED = "archived", "Archived"
+        DRAFT = "draft", "پیش‌نویس"
+        PUBLISHED = "published", "منتشرشده"
+        ARCHIVED = "archived", "بایگانی‌شده"
 
     title = models.CharField(max_length=255)
     overview = models.TextField()

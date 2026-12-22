@@ -4,6 +4,33 @@ from django.urls import reverse
 
 
 class AccountFlowTests(TestCase):
+    def test_successful_login_redirects_to_working_profile(self):
+        user = get_user_model().objects.create_user(
+            email="profile@example.com", password="Secure-profile-password-72!"
+        )
+        response = self.client.post(reverse("login"), {
+            "username": user.email,
+            "password": "Secure-profile-password-72!",
+        })
+        self.assertRedirects(response, reverse("profile"))
+        profile = self.client.get(reverse("profile"))
+        self.assertEqual(profile.status_code, 200)
+        self.assertContains(profile, user.email)
+        self.assertContains(profile, reverse("breathing_exercises"))
+
+    def test_profile_requires_login_and_returns_there_after_login(self):
+        response = self.client.get(reverse("profile"))
+        self.assertRedirects(response, f"{reverse('login')}?next={reverse('profile')}")
+
+    def test_logout_redirects_to_landing(self):
+        user = get_user_model().objects.create_user(
+            email="logout@example.com", password="Secure-logout-password-72!"
+        )
+        self.client.force_login(user)
+        response = self.client.post(reverse("logout"))
+        self.assertRedirects(response, reverse("landing"))
+        self.assertEqual(self.client.get(reverse("profile")).status_code, 302)
+
     def test_login_page_uses_existing_template(self):
         response = self.client.get(reverse("login"))
         self.assertEqual(response.status_code, 200)

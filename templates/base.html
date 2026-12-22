@@ -42,6 +42,26 @@
 
     {% include "components/footer.html" %}
 
+    {% if messages %}
+    <div class="raha-toast-region" aria-live="polite" aria-atomic="true">
+        {% for message in messages %}
+        <div class="raha-toast" role="status">
+            <span>{{ message }}</span>
+            <button type="button" class="raha-toast-close" aria-label="بستن پیام">×</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <a class="panic-fab" href="{% url 'panic_guide_list' %}" aria-label="رفتن به راهنمای لحظه‌های سخت"><span aria-hidden="true">♡</span><span>نیاز به مکث؟</span></a>
+    <nav class="mobile-bottom-nav" aria-label="دسترسی سریع">
+        <a href="{% url 'landing' %}"><span aria-hidden="true">⌂</span><small>خانه</small></a>
+        <a href="{% url 'breathing_exercises' %}"><span aria-hidden="true">◌</span><small>تنفس</small></a>
+        <a href="{% url 'mood_create' %}"><span aria-hidden="true">☁</span><small>ثبت حال</small></a>
+        <a href="{% url 'audio-content' %}"><span aria-hidden="true">♫</span><small>صوت</small></a>
+        <a href="{% url 'panic_guide_list' %}"><span aria-hidden="true">♡</span><small>پنیک</small></a>
+    </nav>
+
     <!-- Bootstrap JavaScript -->
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"

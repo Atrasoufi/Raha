@@ -80,7 +80,12 @@ class AudioSessionView(LoginRequiredMixin, View):
 
             elif audio_session.status == AudioSession.Status.PAUSED:
                 audio_session.status = AudioSession.Status.PLAYING
-                audio_session.save(update_fields=["status"])
+                audio_session.last_position = audio_position
+                audio_session.save(update_fields=["status", "last_position"])
+
+            elif audio_session.status == AudioSession.Status.PLAYING:
+                audio_session.last_position = audio_position
+                audio_session.save(update_fields=["last_position"])
 
             elif audio_session.status in [
                 AudioSession.Status.STOPPED,

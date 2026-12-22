@@ -33,15 +33,15 @@ class BreathingExercise(models.Model):
 
 class BreathingSession(models.Model):
     class Status(models.TextChoices):
-        IN_PROGRESS = "in_progress", "In Progress"
-        COMPLETED = "completed", "Completed"
-        ABANDONED = "abandoned", "Abandoned"
-        INTERRUPTED = "interrupted", "Interrupted"
+        IN_PROGRESS = "in_progress", "در حال انجام"
+        COMPLETED = "completed", "کامل‌شده"
+        ABANDONED = "abandoned", "متوقف‌شده"
+        INTERRUPTED = "interrupted", "ناتمام"
 
     class Feedback(models.TextChoices):
-        IMPROVED = "improved", "Improved"
-        UNCHANGED = "unchanged", "Unchanged"
-        WORSENED = "worsened", "Worsened"
+        IMPROVED = "improved", "بهتر شدم"
+        UNCHANGED = "unchanged", "بدون تغییر"
+        WORSENED = "worsened", "سخت‌تر شدم"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

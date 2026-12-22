@@ -56,7 +56,7 @@ class RouteSmokeTests(TestCase):
 
     def test_anonymous_get_routes(self):
         expected = {
-            "landing": 200, "about": 200, "logout": 405,
+            "landing": 200, "about": 200, "logout": 405, "profile": 302,
             "register": 200, "verify-otp": 200, "login": 200,
             "password_reset": 200, "password_reset_done": 200,
             "password_reset_confirm": 200, "password_reset_complete": 200,
@@ -88,7 +88,7 @@ class RouteSmokeTests(TestCase):
         self.client.force_login(self.user)
         kwargs = self.route_kwargs()
         names = [
-            "landing", "about", "logout", "register", "verify-otp", "login",
+            "landing", "about", "logout", "profile", "register", "verify-otp", "login",
             "password_reset", "password_reset_done", "password_reset_confirm",
             "password_reset_complete", "mood_list", "mood_create", "mood_detail",
             "mood_update", "mood_factors", "daily_activities", "panic_guide_list",
